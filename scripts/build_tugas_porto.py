@@ -27,7 +27,7 @@ PROJECTS = [
 OPENING = [
     ("Tugas Portofolio", "Riovaldo Arion Darendra", [
         "Game Developer",
-        "Mahasiswa tingkat akhir D4 Animasi · Universitas Negeri Malang · IPK 3,79",
+        "Mahasiswa tingkat akhir D4 Animasi · Universitas Negeri Malang",
         "Saya mengembangkan gim Roblox dan prototipe Unity, dengan fokus pada mekanik gameplay menggunakan Lua dan C#.",
     ]),
     ("Jenis portofolio", "Dua cara melihat karya saya", [
