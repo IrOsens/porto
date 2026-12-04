@@ -2,7 +2,39 @@ const slides = Array.from(document.querySelectorAll(".slide"));
 const picker = document.querySelector("#slide-picker");
 const previous = document.querySelector("#previous");
 const next = document.querySelector("#next");
-const counter = document.querySelector("#counter");
+const music = document.querySelector("#music");
+music.volume = .75;
+let synth;
+
+function startAudio() {
+  if (!synth && window.AudioContext) synth = new AudioContext();
+  if (synth?.state === "suspended") synth.resume().catch(() => {});
+  if (music.paused) music.play().catch(() => {});
+}
+music.play().catch(() => {});
+document.addEventListener("pointerdown", startAudio);
+document.addEventListener("keydown", startAudio);
+
+function navigationSound() {
+  if (synth?.state !== "running") return;
+  const tone = synth.createOscillator();
+  const gain = synth.createGain();
+  tone.frequency.setValueAtTime(680, synth.currentTime);
+  tone.frequency.exponentialRampToValueAtTime(260, synth.currentTime + .09);
+  gain.gain.setValueAtTime(.045, synth.currentTime);
+  gain.gain.exponentialRampToValueAtTime(.001, synth.currentTime + .1);
+  tone.connect(gain).connect(synth.destination);
+  tone.start();
+  tone.stop(synth.currentTime + .1);
+}
+
+function mixMusic() {
+  const active = slides[current]?.querySelector("video");
+  music.volume = active && !active.paused && !active.ended ? .375 : .75;
+}
+for (const event of ["playing", "pause", "ended"]) {
+  document.addEventListener(event, mixMusic, true);
+}
 const progress = document.querySelector("#progress");
 let current = -1;
 
@@ -14,7 +46,9 @@ function showSlide(index, focus = false) {
     previousVideo.removeAttribute("src");
     previousVideo.load();
   }
+  if (current >= 0) navigationSound();
   current = index;
+  mixMusic();
   slides.forEach((slide, position) => {
     slide.hidden = position !== index;
     slide.classList.toggle("is-entering", position === index);
@@ -28,7 +62,7 @@ function showSlide(index, focus = false) {
     video.play().catch(() => {});
   }
   picker.value = String(index + 1);
-  counter.value = `${String(index + 1).padStart(2, "0")} / ${slides.length}`;
+
   progress.value = index + 1;
   previous.disabled = index === 0;
   next.disabled = index === slides.length - 1;
@@ -123,3 +157,42 @@ if (context) {
   });
   document.addEventListener("visibilitychange", syncMotion);
 }
+
+// Display-only network diagnostics; the panel never issues network requests.
+const snippets = [
+  "nmap / inventory [demo]\nsubnet: 192.0.2.0/24\nfor host in snapshot:\n  if host.online:\n    state = 'reachable'\n  else:\n    state = 'idle'",
+  "packet trace [demo]\npeer: 198.51.100.8\nwhile packets_left > 0:\n  if latency > limit:\n    delayed += 1\n  packets_left -= 1",
+  "service map [demo]\nnode: 203.0.113.7\nfor port in report:\n  if port.state == 'open':\n    visible += 1\n  else:\n    filtered += 1"
+];
+const terminal = document.querySelector(".terminal-field pre");
+let sequence = 0;
+let terminalTimer;
+function typePanel() {
+  const message = snippets[sequence % snippets.length];
+  terminal.dataset.location = sequence % 4;
+  terminal.classList.remove("closing");
+  let length = 0;
+  function typeNext() {
+    terminal.textContent = message.slice(0, ++length);
+    if (length < message.length) {
+      terminalTimer = setTimeout(typeNext, message[length - 1] === "\n" ? 210 : 32);
+    } else {
+      terminalTimer = setTimeout(() => {
+        terminal.classList.add("closing");
+        sequence++;
+        terminalTimer = setTimeout(typePanel, 460);
+      }, 1200);
+    }
+  }
+  typeNext();
+}
+function syncTerminal() {
+  clearTimeout(terminalTimer);
+  if (reducedMotion.matches) {
+    terminal.classList.remove("closing");
+    terminal.textContent = snippets[0];
+  } else if (!document.hidden) typePanel();
+}
+reducedMotion.addEventListener("change", syncTerminal);
+document.addEventListener("visibilitychange", syncTerminal);
+syncTerminal();

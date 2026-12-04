@@ -66,13 +66,13 @@ def build_web(records):
     deck = []
     options = []
     for number, (label, title, paragraphs, media, link) in enumerate(records, 1):
-        options.append(f'<option value="{number}">{number:02} — {escape(title)}</option>')
+        options.append(f'<option value="{number}" aria-label="{number} — {escape(title)}">{number:02} / {len(records):02}</option>')
         copy = "".join(f"<p>{escape(line)}</p>" for line in paragraphs)
         visual = ""
         layout = "project" if media else "editorial"
         if number == 1:
             layout = "identity"
-            visual = '<img src="../assets/images/profile-pic.png" alt="Foto Riovaldo Arion Darendra" fetchpriority="high">'
+            visual = '<img src="../assets/gifs/Discord_zO2DCow5np.gif" alt="Foto Riovaldo Arion Darendra" fetchpriority="high">'
         if media:
             source = "../" + media_path(media)
             if media.endswith(".png"):
@@ -85,7 +85,7 @@ def build_web(records):
             copy += f'<a class="action" href="{escape(link)}" target="_blank" rel="noopener">{action} ↗</a>'
         deck.append(f"""
         <section class="slide {layout}" id="slide-{number}" aria-labelledby="title-{number}">
-          <div class="copy"><p class="label">{label}</p><h2 id="title-{number}" tabindex="-1">{escape(title)}</h2>{copy}</div>
+          <div class="copy"><p class="label">{label}</p><h2 id="title-{number}" tabindex="-1">{escape(title)}<span class="title-echo" aria-hidden="true" data-title="{escape(title)}"></span></h2>{copy}</div>
         {f'<div class="media">{visual}</div>' if visual else ''}
         </section>""")
     html = f"""<!doctype html>
@@ -94,20 +94,16 @@ def build_web(records):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tugas Portofolio · Riovaldo Arion Darendra</title>
-<link rel="stylesheet" href="slides.css?v=signal2">
-<script src="slides.js?v=signal1" defer></script>
+<link rel="stylesheet" href="slides.css?v=signal3">
+<script src="slides.js?v=signal3" defer></script>
 </head>
 <body>
 <canvas id="matrix" aria-hidden="true"></canvas>
-<div class="terminal-field" aria-hidden="true">
-
-  <pre><span>if (signal &gt; 0) {{</span><span>  status = ONLINE;</span><span>}} else {{</span><span>  status = OFFLINE;</span><span>}}</span></pre>
-  <pre><span>for (step = 0; step &lt; 8; step++) {{</span><span>  position += direction;</span><span>  if (position == target) {{</span><span>    break;</span><span>  }}</span><span>}}</span></pre>
-  <pre><span>while (energy &gt; 0) {{</span><span>  energy -= 1;</span><span>  if (energy &lt; 3) {{</span><span>    mode = SAFE;</span><span>  }} else {{</span><span>    mode = ACTIVE;</span><span>  }}</span><span>}}</span></pre>
-</div>
+<div class="terminal-field" aria-hidden="true"><pre></pre></div>
+<audio id="music" src="../assets/leberch-cyberpunk-437545.mp3" loop preload="none"></audio>
 <div class="shell">
   <header class="bar">
-    <a class="brand" href="../">← Portofolio utama</a>
+
     <div class="tools">
       <a class="download" href="portofolio-riovaldo.pptx" download title="Unduh PowerPoint" aria-label="Unduh PowerPoint">↓</a>
     </div>
@@ -115,12 +111,12 @@ def build_web(records):
   <main id="deck" aria-label="Presentasi tugas portofolio">{''.join(deck)}
   </main>
   <nav id="navigation" class="bar" aria-label="Navigasi slide" hidden>
-    <button id="previous" type="button">← <span>Sebelumnya</span></button>
+    <button id="previous" type="button">←</button>
     <div class="position">
-      <output id="counter" for="slide-picker" aria-live="polite"></output>
+
       <select id="slide-picker" aria-label="Pilih slide">{''.join(options)}</select>
     </div>
-    <button id="next" type="button"><span>Berikutnya</span> →</button>
+    <button id="next" type="button">→</button>
     <progress id="progress" aria-label="Posisi slide" max="{len(records)}" value="1"></progress>
   </nav>
 </div>
@@ -188,7 +184,7 @@ def build_pptx(records):
             elif number == 1:
                 for index, line in enumerate(paragraphs):
                     text(slide, line, .6, 2.22 + index * 1.1, 7.8, 1.05, 22, "F3F9F5")
-                slide.shapes.add_picture(str(ROOT / "assets/images/profile-pic.png"),
+                slide.shapes.add_picture(str(ROOT / "assets/gifs/Discord_zO2DCow5np.gif"),
                                          Inches(9.3), Inches(2.2), height=Inches(3.55))
             else:
                 for index, line in enumerate(paragraphs):
