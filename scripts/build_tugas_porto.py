@@ -47,6 +47,7 @@ CLOSING = [
         "Saya akan menambah cuplikan Fish and Monsters dan meminta orang lain mencoba gim untuk mendapat masukan.",
         "Saya akan memperbarui demo Semester Terakhir seiring pengerjaan dan melengkapi petunjuk di repo proyek yang saya bagikan.",
     ]),
+    ("Penutup", "Terima Kasih", []),
 ]
 
 def media_path(name):
@@ -68,7 +69,7 @@ def build_web(records):
         options.append(f'<option value="{number}" aria-label="{number} — {escape(title)}">{number:02} / {len(records):02}</option>')
         copy = "".join(f"<p>{escape(line)}</p>" for line in paragraphs)
         visual = ""
-        layout = "project" if media else "editorial"
+        layout = "closing" if title == "Terima Kasih" else "project" if media else "editorial"
         if number == 1:
             layout = "identity"
             visual = '<img src="../assets/gifs/brave_pXB9uLk9yq.gif" data-original="../assets/gifs/Discord_zO2DCow5np.gif" data-intro="../assets/gifs/brave_pXB9uLk9yq.gif" alt="Foto Riovaldo Arion Darendra" fetchpriority="high">'
@@ -156,7 +157,10 @@ def build_pptx(records):
             slide.background.fill.solid()
             slide.background.fill.fore_color.rgb = RGBColor.from_string("200E16")
             text(slide, label.upper(), .6, .45, 8, .35, 13, "FF6170", bold=True)
-            text(slide, title, .6, 1.05, 12, 1, 38, "F3F9F5", bold=True)
+            if title == "Terima Kasih":
+                text(slide, title, 1.6, 2.65, 10.5, 1.5, 72, "F3F9F5", bold=True)
+            else:
+                text(slide, title, .6, 1.05, 12, 1, 38, "F3F9F5", bold=True)
             if media:
                 text(slide, paragraphs[0], .6, 2.24, 4.25, .8, 17, "FF6170")
                 text(slide, paragraphs[1], .6, 3.17, 4.25, 2.5, 22, "F3F9F5")

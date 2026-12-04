@@ -415,3 +415,6 @@ h2 { position: relative; }
   .is-entering .media, .is-entering .media::before { animation: none; }
   .title-loop.active { visibility: hidden; animation: none; }
 }
+
+.closing { place-items: center; text-align: center; }
+.closing h2 { font-size: clamp(3rem, 10cqw, 9rem); }
