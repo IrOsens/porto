@@ -13,7 +13,6 @@ OUT = ROOT / "tugas-porto"
 SITE = "https://irosens.github.io/porto/"
 
 PROJECTS = [
-    ("WARNETRA", "Juli 2024 · TSA Game Fest", "2D Artist. Membuat aset visual bersama tim untuk prototipe yang dikerjakan dalam 10 hari.", "warnetra.mp4", "https://wyynnn.itch.io/warnetra"),
     ("Crossing the Road", "Maret 2025 · Proyek pribadi", "Solo developer. Merancang game kasual 3D, memprogram gerak karakter, dan membuat sistem kemunculan rintangan.", "crossing-road.mp4", "https://iroo.itch.io/crossing-the-road-project"),
     ("Precision Shooter", "Mei 2025 · Proyek ujian akhir", "Solo developer. Membuat prototipe FPS dengan fokus pada mekanik menembak dalam dua minggu.", "precision-shooter.mp4", "https://iroo.itch.io/project-uas"),
     ("Project Parkour-Shooter", "Mei 2025 · Proyek pribadi", "Solo developer. Mengembangkan proyek dari konsep hingga demo itch.io, dengan fokus pada pergerakan parkour dan sistem menembak.", "parkour-shooter.mp4", "https://iroo.itch.io/parkour-shooter"),
