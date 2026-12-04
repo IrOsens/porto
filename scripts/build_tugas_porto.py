@@ -14,8 +14,6 @@ SITE = "https://irosens.github.io/porto/"
 
 PROJECTS = [
     ("Crossing the Road", "Maret 2025 · Proyek pribadi", "Solo developer. Merancang game kasual 3D, memprogram gerak karakter, dan membuat sistem kemunculan rintangan.", "crossing-road.mp4", "https://iroo.itch.io/crossing-the-road-project"),
-    ("Precision Shooter", "Mei 2025 · Proyek ujian akhir", "Solo developer. Membuat prototipe FPS dengan fokus pada mekanik menembak dalam dua minggu.", "precision-shooter.mp4", "https://iroo.itch.io/project-uas"),
-    ("Project Parkour-Shooter", "Mei 2025 · Proyek pribadi", "Solo developer. Mengembangkan proyek dari konsep hingga demo itch.io, dengan fokus pada pergerakan parkour dan sistem menembak.", "parkour-shooter.mp4", "https://iroo.itch.io/parkour-shooter"),
     ("Bathara Mask", "Januari 2026 · Global Game Jam Malang", "Lead 2D Artist dan Game Developer. Membuat aset pixel art dan membantu pemrograman gameplay selama game jam.", "ggj-2026.mp4", "https://globalgamejam.org/games/2026/bathara-mask-7"),
     ("Hidden Gem", "2025–2026 · Roblox / Lua", "Mengembangkan mekanik gameplay untuk LET’S PLAY INDONESIA, sebuah gim edukasi yang mengenalkan budaya Indonesia melalui eksplorasi.", "hidden-gem.mp4", "https://www.roblox.com/games/83942627805508/Hidden-Gem"),
     ("Lantai Tujuh", "2026 · COMPFEST 18", "Prototipe survival horror dari tim Rajin Menabung. Pemain mencari skripsi yang tertinggal sambil memecahkan teka-teki panel listrik dan menghemat daya senter.", "lantai-tujuh.mp4", "https://iroo.itch.io/compfest-18"),
@@ -138,8 +136,6 @@ def text(slide, value, x, y, width, height, size, color, *, bold=False):
     return run
 
 PREVIEW_SECONDS = {
-    "precision-shooter.mp4": "12",
-    "parkour-shooter.mp4": "12",
     "semester-terakhir.mp4": "25",
 }
 
