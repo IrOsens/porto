@@ -183,7 +183,7 @@ h2 { position: relative; }
 }
 .is-entering .title-echo::before, .is-entering .title-echo::after {
   background: #212121;
-  animation: glitch-label .4s cubic-bezier(.25,.46,.45,.94) 1, echo-on .4s steps(1) 1;
+  animation: glitch-label .32s cubic-bezier(.25,.46,.45,.94) 1, echo-on .32s steps(1) 1;
   color: #a855f7;
 }
 .is-entering .title-echo::after { color: #00f2ea; animation-direction: reverse, normal; }
@@ -343,11 +343,11 @@ h2 { position: relative; }
 
 /* Reveal the rail, then sweep the complete media frame from left to right. */
 .is-entering .media {
-  animation: frame-reveal .26s .22s ease both;
+  animation: frame-reveal .52s .22s ease both;
 }
 .is-entering .media::before {
   transform-origin: left;
-  animation: rail-draw .26s .22s ease-out both;
+  animation: rail-draw .52s .22s ease-out both;
 }
 @keyframes frame-reveal {
   from { clip-path: inset(-2cqw 100% -2cqw -2px); }

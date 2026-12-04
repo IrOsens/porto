@@ -94,8 +94,8 @@ def build_web(records):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tugas Portofolio · Riovaldo Arion Darendra</title>
-<link rel="stylesheet" href="slides.css?v=signal4">
-<script src="slides.js?v=signal4" defer></script>
+<link rel="stylesheet" href="slides.css?v=signal5">
+<script src="slides.js?v=signal5" defer></script>
 </head>
 <body>
 <canvas id="matrix" aria-hidden="true"></canvas>
