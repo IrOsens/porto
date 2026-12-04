@@ -66,35 +66,12 @@ followHash();
 
 const canvas = document.querySelector("#matrix");
 const context = canvas.getContext("2d");
-const motion = document.querySelector("#motion");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-const fullscreen = document.querySelector("#fullscreen");
-function updateIcon(button, label, symbol) {
-  button.setAttribute("aria-label", label);
-  button.title = label;
-  button.firstElementChild.textContent = symbol;
-}
-
-if (document.fullscreenEnabled) {
-  fullscreen.hidden = false;
-  fullscreen.addEventListener("click", async () => {
-    try {
-      if (document.fullscreenElement) await document.exitFullscreen();
-      else await document.documentElement.requestFullscreen();
-    } catch {
-      fullscreen.hidden = true;
-    }
-  });
-  document.addEventListener("fullscreenchange", () => {
-    updateIcon(fullscreen, document.fullscreenElement ? "Keluar layar penuh" : "Layar penuh", document.fullscreenElement ? "↙" : "⛶");
-  });
-}
-
 const alphabet = "0123456789ABCDEF<>:[]";
 const cell = 19;
 let streams = [];
 let timer;
-let paused = false;
+
 
 function resizeMatrix() {
   canvas.width = innerWidth;
@@ -120,7 +97,7 @@ function drawMatrix() {
       const y = (stream.head - offset) * cell;
       if (y < 0 || y > canvas.height + cell) continue;
       context.globalAlpha = .56 * (1 - offset / stream.trail);
-      context.fillStyle = offset === 0 ? "#d0fff5" : "#24eca3";
+      context.fillStyle = offset === 0 ? "#ffadb5" : "#ff4058";
       const glyph = stream.symbols[(row - offset + 32) % 32];
       context.fillText(glyph, stream.x, y);
     }
@@ -131,9 +108,7 @@ function drawMatrix() {
 
 function syncMotion() {
   clearInterval(timer);
-  motion.hidden = false;
-  updateIcon(motion, paused ? "Lanjutkan efek" : "Jeda efek", paused ? "▶" : "Ⅱ");
-  if (!paused && !document.hidden) {
+  if (!document.hidden && !reducedMotion.matches) {
     drawMatrix();
     timer = setInterval(drawMatrix, 42);
   }
@@ -144,9 +119,7 @@ if (context) {
   syncMotion();
   window.addEventListener("resize", resizeMatrix);
   reducedMotion.addEventListener("change", () => {
-    paused = reducedMotion.matches;
     syncMotion();
   });
   document.addEventListener("visibilitychange", syncMotion);
-  motion.addEventListener("click", () => { paused = !paused; syncMotion(); });
 }

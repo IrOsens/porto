@@ -24,7 +24,7 @@ PROJECTS = [
     ("Hotel Anomaly", "Losi Studio · Roblox", "Gim survival horror tentang sif malam di hotel yang dihuni anomali. Peran saya: Marketing, Assistant Programmer, dan QA.", "hotel-anomaly.webm", "https://www.roblox.com/games/70575351571626/HOTEL-ANOMALY"),
     ("Spider Robot", "Raspberry Pi Pico / Pico W · Repository Program", "Robot laba-laba dengan 12 servo yang bisa berjalan, berputar, dan menjaga posisi badan tetap rata. Versi Pico W juga mendukung kendali via browser ponsel.", "spider-pico.mp4", "https://github.com/IrOsens/spider-pico"),
     ("Semester Terakhir", "Unity / C# · In Progress", "RPG berlatar kampus Indonesia dengan eksplorasi, misi, dan pertarungan bergelombang yang memakai mekanik mengetik.", "semester-terakhir.mp4", ""),
-    ("Debug Grid", "Unity · Prototipe solo", "Pemain menyusun kartu perintah untuk menggerakkan tank berkaki empat di papan isometrik. Sebelum mengunci perintah, pemain memprediksi posisi akhir tank. Cuplikan ini menunjukkan kartu MAJU.", "debug-grid.mp4", "https://github.com/IrOsens/TA-project"),
+    ("Bot-Vera", "Unity · Puzzle pemrograman", "Susun kartu untuk menggerakkan robot di papan 8×8. Perbaiki program yang gagal dalam mode Stage atau rebut Root Key dari tiga bot dalam mode Versus.", "debug-grid.mp4", "https://iroo.itch.io/tugas-akhir"),
 ]
 
 OPENING = [
@@ -72,7 +72,7 @@ def build_web(records):
         layout = "project" if media else "editorial"
         if number == 1:
             layout = "identity"
-            visual = '<img src="../assets/images/profile-pic.png" alt="Foto Riovaldo Arion Darendra" fetchpriority="high">'
+            visual = '<img src="../assets/images/profile-crt.jpg" alt="Foto Riovaldo Arion Darendra" fetchpriority="high">'
         if media:
             source = "../" + media_path(media)
             if media.endswith(".png"):
@@ -81,7 +81,7 @@ def build_web(records):
                 poster = f"posters/{Path(media).stem}.webp"
                 visual = f'<video controls muted loop playsinline preload="none" poster="{poster}" data-src="{source}" aria-label="Demo {escape(title)}"></video>'
         if link:
-            action = "Buka repository" if "github.com" in link else "Buka halaman proyek"
+            action = "Mainkan di itch.io" if title == "Bot-Vera" else "Buka repository" if "github.com" in link else "Buka halaman proyek"
             copy += f'<a class="action" href="{escape(link)}" target="_blank" rel="noopener">{action} ↗</a>'
         deck.append(f"""
         <section class="slide {layout}" id="slide-{number}" aria-labelledby="title-{number}">
@@ -94,18 +94,27 @@ def build_web(records):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tugas Portofolio · Riovaldo Arion Darendra</title>
-<link rel="stylesheet" href="slides.css?v=aurora4">
-<script src="slides.js?v=aurora4" defer></script>
+<link rel="stylesheet" href="slides.css?v=signal1">
+<script src="slides.js?v=signal1" defer></script>
 </head>
 <body>
 <canvas id="matrix" aria-hidden="true"></canvas>
+<div class="terminal-field" aria-hidden="true">
+  <pre><span>renderer.scan(frame)
+scanlines = active
+signal.lock()</span></pre>
+  <pre><span>scene.load(sequence)
+track.sync()
+render.next()</span></pre>
+  <pre><span>buffer.open()
+frame.decode()
+output.ready()</span></pre>
+</div>
 <div class="shell">
   <header class="bar">
     <a class="brand" href="../">← Portofolio utama</a>
     <div class="tools">
-      <button id="fullscreen" type="button" aria-label="Layar penuh" title="Layar penuh" hidden><span aria-hidden="true">⛶</span></button>
-      <button id="motion" type="button" aria-label="Jeda efek" title="Jeda efek" hidden><span aria-hidden="true">Ⅱ</span></button>
-      <a class="download" href="portofolio-riovaldo.pptx" download>Unduh PPTX ↓</a>
+      <a class="download" href="portofolio-riovaldo.pptx" download title="Unduh PowerPoint" aria-label="Unduh PowerPoint">↓</a>
     </div>
   </header>
   <main id="deck" aria-label="Presentasi tugas portofolio">{''.join(deck)}
@@ -155,11 +164,11 @@ def build_pptx(records):
         for number, (label, title, paragraphs, media, link) in enumerate(records, 1):
             slide = presentation.slides.add_slide(presentation.slide_layouts[6])
             slide.background.fill.solid()
-            slide.background.fill.fore_color.rgb = RGBColor.from_string("0D1411")
-            text(slide, label.upper(), .6, .45, 8, .35, 13, "9BFFC1", bold=True)
+            slide.background.fill.fore_color.rgb = RGBColor.from_string("200E16")
+            text(slide, label.upper(), .6, .45, 8, .35, 13, "FF6170", bold=True)
             text(slide, title, .6, 1.05, 12, 1, 38, "F3F9F5", bold=True)
             if media:
-                text(slide, paragraphs[0], .6, 2.24, 4.25, .8, 17, "9BFFC1")
+                text(slide, paragraphs[0], .6, 2.24, 4.25, .8, 17, "FF6170")
                 text(slide, paragraphs[1], .6, 3.17, 4.25, 2.5, 22, "F3F9F5")
                 poster = Path(temporary) / "preview.jpg"
                 source = ROOT / media_path(media)
@@ -174,19 +183,23 @@ def build_pptx(records):
                          str(posters / f"{Path(media).stem}.webp")], check=True)
                 image = slide.shapes.add_picture(str(poster), Inches(5.18), Inches(2.22), width=Inches(7.55))
                 destination = link if media.endswith(".png") else f"{SITE}tugas-porto/#slide-{number}"
+                image.line.color.rgb = RGBColor.from_string("FF4057")
+                image.line.width = Pt(2)
+                if title == "Bot-Vera":
+                    text(slide, "Mainkan di itch.io", .6, 6.08, 4.2, .48, 16, "7BEAF1").hyperlink.address = link
                 image.click_action.hyperlink.address = destination
                 text(slide, "Klik gambar untuk membuka " + ("halaman proyek" if media.endswith(".png") else "demo"),
-                     5.12, 6.5, 7.55, .35, 13, "9BFFC1").hyperlink.address = destination
+                     5.12, 6.5, 7.55, .35, 13, "FF6170").hyperlink.address = destination
             elif number == 1:
                 for index, line in enumerate(paragraphs):
                     text(slide, line, .6, 2.22 + index * 1.1, 7.8, 1.05, 22, "F3F9F5")
-                slide.shapes.add_picture(str(ROOT / "assets/images/profile-pic.png"),
+                slide.shapes.add_picture(str(ROOT / "assets/images/profile-crt.jpg"),
                                          Inches(9.3), Inches(2.2), height=Inches(3.55))
             else:
                 for index, line in enumerate(paragraphs):
                     text(slide, line, .6, 2.22 + index * 1.1, 11.7, 1.05, 22, "F3F9F5")
-            text(slide, SITE, .6, 6.96, 8, .34, 12, "9BFFC1").hyperlink.address = SITE
-            text(slide, f"{number:02} / {len(records):02}", 11.48, 6.96, 1.1, .34, 12, "9BFFC1")
+            text(slide, SITE, .6, 6.96, 8, .34, 12, "FF6170").hyperlink.address = SITE
+            text(slide, f"{number:02} / {len(records):02}", 11.48, 6.96, 1.1, .34, 12, "FF6170")
     presentation.save(OUT / "portofolio-riovaldo.pptx")
 
 if __name__ == "__main__":
