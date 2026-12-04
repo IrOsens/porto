@@ -50,16 +50,6 @@
             border-radius: 0.5rem;
         }
     </style>
-<style>
-        @media (prefers-reduced-motion: no-preference) {
-            img[src$="profile-crt.jpg"] { animation: portrait-tracking 8s infinite; }
-            @keyframes portrait-tracking {
-                0%, 89%, 92%, 100% { transform: translateX(0); }
-                90% { transform: translateX(2px) skewX(-1deg); }
-                91% { transform: translateX(-2px); }
-            }
-        }
-    </style>
 </head>
 <body class="antialiased selection:bg-primary selection:text-white">
     <nav class="fixed w-full z-50 bg-darkBg/90 backdrop-blur-md border-b border-gray-800">
@@ -148,7 +138,7 @@
                 </div>
                 <div class="w-full md:w-1/3 flex justify-center">
                     <div class="w-64 h-64 rounded-full bg-cardBg border-4 border-gray-800 glow-effect overflow-hidden relative">
-                        <img src="assets/images/profile-crt.jpg" alt="Profile" class="w-full h-full object-cover">
+                        <img src="assets/images/profile-pic.png" alt="Profile" class="w-full h-full object-cover">
                     </div>
                 </div>
             </div>

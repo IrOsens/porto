@@ -99,19 +99,6 @@ h2:focus { outline: none; }
 }
 .identity .media { width: min(41cqw, 100% - 2cqw); aspect-ratio: 1; justify-self: center; }
 .identity img { object-fit: cover; }
-.identity .media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background: url("../assets/images/profile-crt.jpg") center / cover;
-  animation: tracking 7s steps(1) infinite;
-}
-@keyframes tracking {
-  0%, 89%, 94%, 100% { opacity: 0; }
-  90% { opacity: .88; clip-path: inset(21% 0 71%); transform: translateX(.65cqw); }
-  92% { opacity: .8; clip-path: inset(57% 0 31%); transform: translateX(-.45cqw); }
-}
 .bar {
   position: absolute;
   z-index: 2;
@@ -190,8 +177,7 @@ button:disabled { opacity: .4; }
   .bar button, .bar a, .bar select { min-height: 30px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .is-entering > *, .identity .media::after, .terminal-field * { animation: none; }
-  .identity .media::after { opacity: 0; }
+  .is-entering > *, .terminal-field * { animation: none; }
   .terminal-field pre { opacity: .25; }
   .terminal-field span { width: 100%; }
 }

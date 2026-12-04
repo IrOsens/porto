@@ -72,7 +72,7 @@ def build_web(records):
         layout = "project" if media else "editorial"
         if number == 1:
             layout = "identity"
-            visual = '<img src="../assets/images/profile-crt.jpg" alt="Foto Riovaldo Arion Darendra" fetchpriority="high">'
+            visual = '<img src="../assets/images/profile-pic.png" alt="Foto Riovaldo Arion Darendra" fetchpriority="high">'
         if media:
             source = "../" + media_path(media)
             if media.endswith(".png"):
@@ -193,7 +193,7 @@ def build_pptx(records):
             elif number == 1:
                 for index, line in enumerate(paragraphs):
                     text(slide, line, .6, 2.22 + index * 1.1, 7.8, 1.05, 22, "F3F9F5")
-                slide.shapes.add_picture(str(ROOT / "assets/images/profile-crt.jpg"),
+                slide.shapes.add_picture(str(ROOT / "assets/images/profile-pic.png"),
                                          Inches(9.3), Inches(2.2), height=Inches(3.55))
             else:
                 for index, line in enumerate(paragraphs):
