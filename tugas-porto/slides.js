@@ -28,14 +28,22 @@ function navigationSound() {
   tone.stop(synth.currentTime + .1);
 }
 
-function mixMusic() {
-  const active = slides[current]?.querySelector("video");
-  music.volume = active && !active.paused && !active.ended ? .375 : .75;
+let glitchTimer;
+function scheduleTitleGlitch(slide) {
+  clearTimeout(glitchTimer);
+  for (const echo of document.querySelectorAll(".title-loop.active")) echo.classList.remove("active");
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const echo = slide.querySelector(".title-loop");
+  function pulse() {
+    echo.classList.add("active");
+    glitchTimer = setTimeout(() => {
+      echo.classList.remove("active");
+      glitchTimer = setTimeout(pulse, 2000 + Math.random() * 10000);
+    }, 2000);
+  }
+  glitchTimer = setTimeout(pulse, 1500);
 }
-for (const event of ["playing", "pause", "ended"]) {
-  document.addEventListener(event, mixMusic, true);
-}
-const progress = document.querySelector("#progress");
+
 let current = -1;
 
 function showSlide(index, focus = false) {
@@ -48,12 +56,12 @@ function showSlide(index, focus = false) {
   }
   if (current >= 0) navigationSound();
   current = index;
-  mixMusic();
   slides.forEach((slide, position) => {
     slide.hidden = position !== index;
     slide.classList.toggle("is-entering", position === index);
   });
   const slide = slides[index];
+  scheduleTitleGlitch(slide);
   const video = slide.querySelector("video");
   if (video) {
     if (!video.hasAttribute("src")) video.src = video.dataset.src;

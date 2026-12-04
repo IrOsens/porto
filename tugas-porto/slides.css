@@ -181,15 +181,179 @@ h2 { position: relative; }
 .title-echo::before, .title-echo::after {
   content: attr(data-title); position: absolute; inset: 0; opacity: 0; color: var(--cyan);
 }
-.is-entering .title-echo::before { animation: glitch-label .34s linear 1, echo-intro .34s steps(1) 1; }
-@keyframes echo-intro { 0%,85% { opacity: .8; } 100% { opacity: 0; } }
-.is-entering .title-echo::after { animation: echo-cycle 5.7s steps(1) infinite; color: var(--red); }
-@keyframes echo-cycle {
-  0%,90%,97%,100% { opacity: 0; }
-  91%,93% { opacity: .75; clip-path: inset(18% 0 65%); transform: translateX(-.06em); }
-  94%,96% { opacity: .65; clip-path: inset(62% 0 26%); transform: translateX(.05em); }
+.is-entering .title-echo::before, .is-entering .title-echo::after {
+  background: #212121;
+  animation: glitch-label .4s cubic-bezier(.25,.46,.45,.94) 1, echo-on .4s steps(1) 1;
+  color: #a855f7;
 }
-.identity.is-entering .media { animation: none; }
+.is-entering .title-echo::after { color: #00f2ea; animation-direction: reverse, normal; }
+@keyframes echo-on { from, to { opacity: 1; } }
+.title-loop {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  visibility: hidden;
+  color: var(--red);
+  text-shadow: -2px 0 var(--cyan);
+  --shimmy-distance: 2;
+    --clip-one: polygon(
+      0 2%,
+      100% 2%,
+      100% 95%,
+      95% 95%,
+      95% 90%,
+      85% 90%,
+      85% 95%,
+      8% 95%,
+      0 70%
+    );
+    --clip-two: polygon(
+      0 78%,
+      100% 78%,
+      100% 100%,
+      95% 100%,
+      95% 90%,
+      85% 90%,
+      85% 100%,
+      8% 100%,
+      0 78%
+    );
+    --clip-three: polygon(
+      0 44%,
+      100% 44%,
+      100% 54%,
+      95% 54%,
+      95% 54%,
+      85% 54%,
+      85% 54%,
+      8% 54%,
+      0 54%
+    );
+    --clip-four: polygon(
+      0 0,
+      100% 0,
+      100% 0,
+      95% 0,
+      95% 0,
+      85% 0,
+      85% 0,
+      8% 0,
+      0 0
+    );
+    --clip-five: polygon(
+      0 0,
+      100% 0,
+      100% 0,
+      95% 0,
+      95% 0,
+      85% 0,
+      85% 0,
+      8% 0,
+      0 0
+    );
+    --clip-six: polygon(
+      0 40%,
+      100% 40%,
+      100% 85%,
+      95% 85%,
+      95% 85%,
+      85% 85%,
+      85% 85%,
+      8% 85%,
+      0 70%
+    );
+    --clip-seven: polygon(
+      0 63%,
+      100% 63%,
+      100% 80%,
+      95% 80%,
+      95% 80%,
+      85% 80%,
+      85% 80%,
+      8% 80%,
+      0 70%
+    );
+}
+.title-loop.active { visibility: visible; animation: glitch 2s ease 1; }
+@keyframes glitch {
+  0% {
+    clip-path: var(--clip-one);
+  }
+  2%,
+  8% {
+    clip-path: var(--clip-two);
+    transform: translate(calc(var(--shimmy-distance) * -1%), 0);
+  }
+  6% {
+    clip-path: var(--clip-two);
+    transform: translate(calc(var(--shimmy-distance) * 1%), 0);
+  }
+  9% {
+    clip-path: var(--clip-two);
+    transform: translate(0, 0);
+  }
+  10% {
+    clip-path: var(--clip-three);
+    transform: translate(calc(var(--shimmy-distance) * 1%), 0);
+  }
+  13% {
+    clip-path: var(--clip-three);
+    transform: translate(0, 0);
+  }
+  14%,
+  21% {
+    clip-path: var(--clip-four);
+    transform: translate(calc(var(--shimmy-distance) * 1%), 0);
+  }
+  25% {
+    clip-path: var(--clip-five);
+    transform: translate(calc(var(--shimmy-distance) * 1%), 0);
+  }
+  30% {
+    clip-path: var(--clip-five);
+    transform: translate(calc(var(--shimmy-distance) * -1%), 0);
+  }
+  35%,
+  45% {
+    clip-path: var(--clip-six);
+    transform: translate(calc(var(--shimmy-distance) * -1%));
+  }
+  40% {
+    clip-path: var(--clip-six);
+    transform: translate(calc(var(--shimmy-distance) * 1%));
+  }
+  50% {
+    clip-path: var(--clip-six);
+    transform: translate(0, 0);
+  }
+  55% {
+    clip-path: var(--clip-seven);
+    transform: translate(calc(var(--shimmy-distance) * 1%), 0);
+  }
+  60% {
+    clip-path: var(--clip-seven);
+    transform: translate(0, 0);
+  }
+  31%,
+  61%,
+  100% {
+    clip-path: var(--clip-four);
+  }
+}
+
+/* Reveal the rail, then sweep the complete media frame from left to right. */
+.is-entering .media {
+  animation: frame-reveal .26s .22s ease both;
+}
+.is-entering .media::before {
+  transform-origin: left;
+  animation: rail-draw .26s .22s ease-out both;
+}
+@keyframes frame-reveal {
+  from { clip-path: inset(-2cqw 100% -2cqw -2px); }
+  to { clip-path: inset(-2cqw -2cqw -2cqw -2px); }
+}
+@keyframes rail-draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @media (max-width: 700px) {
   .bar { padding-inline: .2rem; }
   nav.bar button span { display: none; }
@@ -246,3 +410,8 @@ h2 { position: relative; }
   clip-path: polygon(0 0, 1.7% 80%, 76% 80%, 77% 35%, 84% 35%, 85% 80%, 98% 80%, 100% 0, 98.2% 95%, 84.8% 95%, 83.8% 50%, 77.2% 50%, 76.2% 95%, 1.5% 95%);
 }
 .identity .media img { object-fit: contain; }
+
+@media (prefers-reduced-motion: reduce) {
+  .is-entering .media, .is-entering .media::before { animation: none; }
+  .title-loop.active { visibility: hidden; animation: none; }
+}

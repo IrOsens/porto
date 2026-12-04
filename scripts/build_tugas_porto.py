@@ -85,7 +85,7 @@ def build_web(records):
             copy += f'<a class="action" href="{escape(link)}" target="_blank" rel="noopener">{action} ↗</a>'
         deck.append(f"""
         <section class="slide {layout}" id="slide-{number}" aria-labelledby="title-{number}">
-          <div class="copy"><p class="label">{label}</p><h2 id="title-{number}" tabindex="-1">{escape(title)}<span class="title-echo" aria-hidden="true" data-title="{escape(title)}"></span></h2>{copy}</div>
+          <div class="copy"><p class="label">{label}</p><h2 id="title-{number}" tabindex="-1">{escape(title)}<span class="title-echo" aria-hidden="true" data-title="{escape(title)}"></span><span class="title-loop" aria-hidden="true">{escape(title)}</span></h2>{copy}</div>
         {f'<div class="media">{visual}</div>' if visual else ''}
         </section>""")
     html = f"""<!doctype html>
@@ -94,8 +94,8 @@ def build_web(records):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tugas Portofolio · Riovaldo Arion Darendra</title>
-<link rel="stylesheet" href="slides.css?v=signal3">
-<script src="slides.js?v=signal3" defer></script>
+<link rel="stylesheet" href="slides.css?v=signal4">
+<script src="slides.js?v=signal4" defer></script>
 </head>
 <body>
 <canvas id="matrix" aria-hidden="true"></canvas>
