@@ -204,3 +204,40 @@ function syncTerminal() {
 reducedMotion.addEventListener("change", syncTerminal);
 document.addEventListener("visibilitychange", syncTerminal);
 syncTerminal();
+
+// Each completed original cycle gets one independent 10% chance of an insert.
+const portrait = document.querySelector(".identity img[data-intro]");
+if (portrait) {
+  const originalDuration = 4870;
+  const introDuration = 4730;
+  let portraitTimer;
+  let cycle = 0;
+  let introFirst = true;
+
+  let activePortrait = portrait;
+  function show(source, duration, callback) {
+    const replacement = activePortrait.cloneNode();
+    replacement.src = source + "#cycle-" + (++cycle);
+    activePortrait.replaceWith(replacement);
+    activePortrait = replacement;
+    portraitTimer = setTimeout(callback, duration);
+  }
+  function showOriginal() {
+    show(portrait.dataset.original, originalDuration, () => {
+      if (Math.random() < .1) show(portrait.dataset.intro, introDuration / 2, showOriginal);
+      else showOriginal();
+    });
+  }
+  function startPortrait() {
+    clearTimeout(portraitTimer);
+    if (document.hidden) return;
+    if (introFirst) {
+      introFirst = false;
+      show(portrait.dataset.intro, introDuration, showOriginal);
+    } else {
+      showOriginal();
+    }
+  }
+  document.addEventListener("visibilitychange", startPortrait);
+  startPortrait();
+}

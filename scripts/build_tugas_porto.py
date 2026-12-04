@@ -40,13 +40,13 @@ OPENING = [
 ]
 CLOSING = [
     ("Evaluasi", "Kelebihan dan kekurangan", [
-        "Kelebihan — Demo memperlihatkan cara kerja proyek. Beberapa karya dapat dicoba langsung, dan entri Losi Studio menjelaskan kontribusi saya dalam tim.",
-        "Kekurangan — Tanggal dan rincian kontribusi belum lengkap pada beberapa karya. Instruksi bermain dan dokumentasi teknis belum konsisten. Fish and Monsters memiliki gambar pratinjau, sedangkan Semester Terakhir masih dikembangkan.",
+        "Kelebihan — Saya menampilkan demo proyek Unity, Roblox, dan robot. Pengunjung bisa mencoba Bot-Vera dan beberapa gim lain, serta melihat peran saya di proyek Losi Studio.",
+        "Kekurangan — Beberapa proyek belum mencantumkan tanggal atau peran saya secara rinci. Fish and Monsters masih memakai gambar, dan Semester Terakhir masih dalam pengerjaan.",
     ]),
     ("Pengembangan", "Rencana perbaikan", [
-        "Lengkapi tanggal, kontribusi pribadi, dan kredit tim pada tiap karya.",
-        "Tambahkan petunjuk kontrol dan tujuan permainan, lalu minta orang lain mencoba build dan catat kendalanya.",
-        "Perkuat README dengan langkah menjalankan, ringkasan arsitektur, dan demo singkat. Perbarui demo Semester Terakhir setelah sistem utamanya stabil.",
+        "Saya akan melengkapi tanggal, peran, dan kredit tim pada proyek yang belum memilikinya.",
+        "Saya akan menambah cuplikan Fish and Monsters dan meminta orang lain mencoba gim untuk mendapat masukan.",
+        "Saya akan memperbarui demo Semester Terakhir seiring pengerjaan dan melengkapi petunjuk di repo proyek yang saya bagikan.",
     ]),
 ]
 
@@ -72,7 +72,7 @@ def build_web(records):
         layout = "project" if media else "editorial"
         if number == 1:
             layout = "identity"
-            visual = '<img src="../assets/gifs/Discord_zO2DCow5np.gif" alt="Foto Riovaldo Arion Darendra" fetchpriority="high">'
+            visual = '<img src="../assets/gifs/brave_pXB9uLk9yq.gif" data-original="../assets/gifs/Discord_zO2DCow5np.gif" data-intro="../assets/gifs/brave_pXB9uLk9yq.gif" alt="Foto Riovaldo Arion Darendra" fetchpriority="high">'
         if media:
             source = "../" + media_path(media)
             if media.endswith(".png"):
@@ -95,7 +95,7 @@ def build_web(records):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tugas Portofolio · Riovaldo Arion Darendra</title>
 <link rel="stylesheet" href="slides.css?v=signal5">
-<script src="slides.js?v=signal5" defer></script>
+<script src="slides.js?v=signal6" defer></script>
 </head>
 <body>
 <canvas id="matrix" aria-hidden="true"></canvas>
