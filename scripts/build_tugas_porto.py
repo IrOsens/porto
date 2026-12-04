@@ -29,7 +29,7 @@ PROJECTS = [
 
 OPENING = [
     ("Tugas Portofolio", "Riovaldo Arion Darendra", [
-        "Game Developer · Losi Studio",
+        "Game Developer",
         "Mahasiswa tingkat akhir D4 Animasi · Universitas Negeri Malang · IPK 3,79",
         "Saya mengembangkan gim Roblox dan prototipe Unity, dengan fokus pada mekanik gameplay menggunakan Lua dan C#.",
     ]),
@@ -94,21 +94,16 @@ def build_web(records):
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tugas Portofolio · Riovaldo Arion Darendra</title>
-<link rel="stylesheet" href="slides.css?v=signal1">
+<link rel="stylesheet" href="slides.css?v=signal2">
 <script src="slides.js?v=signal1" defer></script>
 </head>
 <body>
 <canvas id="matrix" aria-hidden="true"></canvas>
 <div class="terminal-field" aria-hidden="true">
-  <pre><span>renderer.scan(frame)
-scanlines = active
-signal.lock()</span></pre>
-  <pre><span>scene.load(sequence)
-track.sync()
-render.next()</span></pre>
-  <pre><span>buffer.open()
-frame.decode()
-output.ready()</span></pre>
+
+  <pre><span>if (signal &gt; 0) {{</span><span>  status = ONLINE;</span><span>}} else {{</span><span>  status = OFFLINE;</span><span>}}</span></pre>
+  <pre><span>for (step = 0; step &lt; 8; step++) {{</span><span>  position += direction;</span><span>  if (position == target) {{</span><span>    break;</span><span>  }}</span><span>}}</span></pre>
+  <pre><span>while (energy &gt; 0) {{</span><span>  energy -= 1;</span><span>  if (energy &lt; 3) {{</span><span>    mode = SAFE;</span><span>  }} else {{</span><span>    mode = ACTIVE;</span><span>  }}</span><span>}}</span></pre>
 </div>
 <div class="shell">
   <header class="bar">

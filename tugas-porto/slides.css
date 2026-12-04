@@ -158,12 +158,23 @@ button:disabled { opacity: .4; }
 .terminal-field pre:nth-child(1) { top: 9%; right: 14%; animation-delay: -3s; }
 .terminal-field pre:nth-child(2) { bottom: 8%; left: 18%; animation-delay: -7s; }
 .terminal-field pre:nth-child(3) { bottom: 15%; right: 1%; animation-delay: -10s; }
-.terminal-field span { display: block; overflow: hidden; width: 0; animation: typing 12s steps(23, end) infinite; }
-.terminal-field pre:nth-child(1) span { animation-delay: -3s; }
-.terminal-field pre:nth-child(2) span { animation-delay: -7s; }
-.terminal-field pre:nth-child(3) span { animation-delay: -10s; }
-@keyframes terminal { 0%, 78%, 100% { opacity: 0; } 9%, 66% { opacity: .48; } }
-@keyframes typing { 0%, 9% { width: 0; } 43%, 100% { width: 100%; } }
+.terminal-field span {
+  display: block;
+  overflow: hidden;
+  white-space: pre;
+  max-width: 0;
+  animation: typing-line 14s steps(32, end) infinite;
+}
+.terminal-field span:nth-child(1) { animation-delay: 0s; }
+.terminal-field span:nth-child(2) { animation-delay: 1.2s; }
+.terminal-field span:nth-child(3) { animation-delay: 2.4s; }
+.terminal-field span:nth-child(4) { animation-delay: 3.6s; }
+.terminal-field span:nth-child(5) { animation-delay: 4.8s; }
+.terminal-field span:nth-child(6) { animation-delay: 6s; }
+.terminal-field span:nth-child(7) { animation-delay: 7.2s; }
+.terminal-field span:nth-child(8) { animation-delay: 8.4s; }
+@keyframes terminal { 0%, 96%, 100% { opacity: 0; } 4%, 88% { opacity: .48; } }
+@keyframes typing-line { 0% { max-width: 0; } 8%, 86% { max-width: 100%; } 92%, 100% { max-width: 0; } }
 @media (max-width: 700px) {
   .bar { padding-inline: .2rem; }
   nav.bar button span { display: none; }
@@ -179,5 +190,5 @@ button:disabled { opacity: .4; }
 @media (prefers-reduced-motion: reduce) {
   .is-entering > *, .terminal-field * { animation: none; }
   .terminal-field pre { opacity: .25; }
-  .terminal-field span { width: 100%; }
+  .terminal-field span { max-width: 100%; }
 }
